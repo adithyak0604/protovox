@@ -15,7 +15,7 @@ const art=$('#projectArt');
 function showProject(index,resetTimer=true){
  activeProject=(index+projects.length)%projects.length;const p=projects[activeProject];
  const photo=art.querySelector('.concept-pic');
- photo.src=''+['monitor','signal','gesture','tracker'][activeProject]+'.webp';
+ photo.src='assets/studio/'+['monitor','signal','gesture','tracker'][activeProject]+'.webp';
  photo.alt=p.plain+' concept illustration';
  $('#projectTitle').innerHTML=p.title;$('#projectDescription').textContent=p.description;$('#projectTags').innerHTML=p.tags.map(t=>`<span>${t}</span>`).join('');
  $('#projectController').textContent=p.controller;$('#projectSensors').textContent=p.sensors;$('#projectConnectivity').textContent=p.connectivity;$('#projectLevel').textContent=p.level;
@@ -210,8 +210,13 @@ $('#openGmailDraft').addEventListener('click',()=>{
  const subject=internshipDraft.dataset.subject||'ProtoVox enquiry';
  const body=internshipDraft.dataset.body||'';
  const url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('protovox.tech@gmail.com')+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
- window.open(url,'_blank','noopener,noreferrer');
- notify('Gmail compose opened. Review the message and press Send.');
+ // Same-tab navigation avoids popup blockers on Android/iOS browsers.
+ window.location.assign(url);
+});
+$('#openEmailApp').addEventListener('click',e=>{
+ const subject=internshipDraft.dataset.subject||'ProtoVox enquiry';
+ const body=internshipDraft.dataset.body||'';
+ e.currentTarget.href='mailto:protovox.tech@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
 $('#copyInternshipDraft').addEventListener('click',async()=>{
  const all=`To: protovox.tech@gmail.com\nSubject: ${internshipDraft.dataset.subject||''}\n\n${$('#internshipDraftBody').value}`;
